@@ -1,0 +1,71 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.76\linewidth,
+    height=0.36\linewidth,
+    xlabel={$u$},
+    ylabel={$v_g(u)/g$},
+    xmin=-6,
+    xmax=6,
+    ymin=-1.1,
+    ymax=0.08,
+    xtick={-6,-4,-2,0,2,4,6},
+    ytick={-1,-0.75,-0.5,-0.25,0},
+    axis lines=left,
+    tick align=outside,
+    grid=major,
+    grid style={gray!15},
+    legend style={
+        at={(0.98,0.05)},
+        anchor=south east,
+        draw=none,
+        fill=none,
+        font=\small
+    },
+    tick label style={font=\small},
+    label style={font=\small}
+]
+
+\addplot[
+    blue!75!black,
+    very thick,
+    domain=-6:6,
+    samples=300
+]
+{-1/(1+x^2)};
+\addlegendentry{Lorentzian well}
+
+\addplot[
+    red!75!black,
+    thick,
+    dashed,
+    domain=-6:-2,
+    samples=100
+]
+{-1/x^2};
+\addlegendentry{Inverse-square tail}
+
+\addplot[
+    red!75!black,
+    thick,
+    dashed,
+    domain=2:6,
+    samples=100,
+    forget plot
+]
+{-1/x^2};
+
+\addplot[
+    gray,
+    densely dotted,
+    domain=-6:6,
+    forget plot
+]
+{0};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Potential in units of its depth (solid) and the inverse-square tail for $|u|\ge2$ (dashed). The dotted line marks the continuum threshold.}
+\label{fig:potential}
+\end{figure}

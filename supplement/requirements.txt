@@ -1,0 +1,3 @@
+sympy==1.13.1
+mpmath==1.3.0
+matplotlib==3.9.3

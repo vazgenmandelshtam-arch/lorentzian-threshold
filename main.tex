@@ -1,0 +1,529 @@
+% Journal of Physics A: Mathematical and Theoretical (IOP Publishing)
+% Author manuscript prepared using the official iopjournal.cls (LPPL 1.3c).
+% Compiler: pdfLaTeX + BibTeX.
+\documentclass[12pt]{iopjournal}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,booktabs}
+\IfFileExists{amsthm.sty}{\usepackage{amsthm}}{%
+  \newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\medskip\par}}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\IfFileExists{placeins.sty}{\usepackage[section]{placeins}}{}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning}
+\hypersetup{hidelinks,hypertexnames=false,pdftitle={Higher-order threshold quantization of the supercritical Lorentzian well},pdfauthor={Yaroslav Belov}}
+\setlength{\headheight}{15pt}
+\fancyhfoffset[L]{0pt}
+\fancyhead[L]{\footnotesize\sffamily Journal of Physics A: Mathematical and Theoretical}
+\fancyhead[C]{}
+\fancyhead[R]{\footnotesize\sffamily Belov $\cdot$ Manuscript}
+\fancyfoot[L]{}
+\fancyfoot[R]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\articletype}[1]{%
+  \par\vspace*{-4mm}\noindent{\fontsize{10}{12}\selectfont\bfseries\sffamily
+  RESEARCH PAPER\quad\textcolor{gray}{$\cdot$}\quad AUTHOR MANUSCRIPT}\par\vspace{8mm}}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  {\fontsize{9}{11}\selectfont\raggedright\noindent\textbf{#1.}\enspace #2\par}
+  \vskip\belowcaptionskip}
+\makeatother
+\AtBeginDocument{\justifying}
+\setlength{\parskip}{1pt plus 1pt}
+\emergencystretch=2em
+\tolerance=1200
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.74}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+
+% Mathematical notation
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\Ai}{\mathcal{A}}
+\newcommand{\ord}{\mathcal{O}}
+\newcommand{\ii}{\mathrm{i}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+\articletype{Paper}
+\title{Higher-order threshold quantization of the supercritical Lorentzian well: logarithmic corrections and parity-dependent coefficients}
+\author{Yaroslav Belov}\par
+\vspace{2mm}
+\affil{ITMO University, St Petersburg, Russia}\par
+\email{ybelov@itmo.ru}\par
+\vspace{3mm}
+\keywords{Lorentzian potential well, inverse-square tail, threshold spectrum, asymptotic matching, two-photon Rabi model, Jost solutions}
+
+\begin{abstract}
+The shallow bound states of a one-dimensional Lorentzian well form an asymptotically geometric sequence in each parity sector ($\sigma=0$ for even states and $\sigma=1$ for odd states). For fixed coupling $g>1/4$, we write the bound-state energy as $E=-p^2$ with spatial decay rate $p>0$ and denote the leading geometric approximation to $p$ by $p_0$. The leading term in $\log(p/p_0)$ is $A(g)p_0^2\log p_0$, with $A(g)=g/[4(g-1/4)(g+3/4)]$ for both parities. The next term is $B_\sigma(g)p_0^2$, where the parity-dependent coefficient $B_\sigma(g)$ follows from the zero-energy wave function. We prove that the implicit quantization condition contains no squared logarithm at fourth order. Solving it for $p$ generates the term $2A(g)^2p_0^4\log^2 p_0$ in $\log(p/p_0)$. We derive the critical limits of the scaled coefficients and test the predictions against 101 threshold levels computed directly from the wave equation. At spectral collapse in the two-photon Rabi model, the same corrections determine the binding gaps below the continuum.
+\end{abstract}
+\vspace{1ex}
+\justifying
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+Consider a particle in the dimensionless Lorentzian well of strength $g>0$
+\begin{equation}\label{eq:H}
+ H_g=-\frac{d^2}{du^2}+v_g(u),\qquad v_g(u)=-\frac{g}{1+u^2},\qquad u\in\mathbb R.
+\end{equation}
+The potential is regular at the origin and approaches $-g/u^2$ at large distances (Figure~\ref{fig:potential}). For $g>1/4$, the zero-energy wave function oscillates as a function of $\log |u|$. Each parity sector then contains infinitely many bound states approaching the continuum at zero energy. Their momenta have a limiting geometric ratio fixed by the tail, while the core sets the absolute scale \cite{Kirsch1988CorrectionsClassical,Hassell2008EigenvaluesSchrdinger,Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization}.
+
+This distinction matters when predicting individual energy levels. A Lorentzian profile describes the axial potential of a focused Gaussian optical dipole trap \cite{Grimm2000OpticalDipole}. The same spectral problem arises at collapse in the two-photon Rabi model \cite{Lo2020Demystifying}. There the binding gap is proportional to the Lorentzian momentum, so a relative shift in momentum gives the same relative shift in the gap.
+\input{figures/potential}
+
+Moritz, Eltschka and Friedrich studied how short-range perturbations of inverse-square tails affect threshold positions and the prefactor of the geometric law \cite{Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization}. For the Lorentzian well, Ishkhanyan determined the leading phases and the absolute level index for each parity \cite{Ishkhanyan2026ExactEvenodd}. Subsequent work examined the crossover from states concentrated in the core to shallow states \cite{Ishkhanyan2026SpectrumLorentzian} and treated finite-width corrections using Heun and Jost solutions \cite{Shahverdyan2026HeunQuantization}.
+
+We ask how the first deviation of the potential from its inverse-square tail affects the geometric spectrum. We show that the interaction between the $g/u^4$ potential correction and the nonzero binding energy produces a logarithmic shift, and we express the remaining second-order shift as a convergent integral plus explicit terms. To identify the leading fourth-order correction, we distinguish the phase equation at the exact momentum from its solution in terms of the geometric approximation. Comparing the two forms numerically allows us to isolate the squared logarithm generated by solving the phase equation.
+\section{Problem setting and leading threshold spectrum}\label{sec:model}
+
+For a particle of mass $m$ in a well of depth $V_0$ and width parameter $\ell$, the potential at position $X$ is $-V_0/[1+(X/\ell)^2]$. For a state of physical energy $E_{\rm phys}$, we use $u=X/\ell$, $g=2m\ell^2V_0/\hbar^2$ and $E=2m\ell^2 E_{\rm phys}/\hbar^2$. The potential is real and bounded, so $H_g$ is self-adjoint on $H^2(\mathbb R)$. 
+
+For a bound state, write $E=-p^2$ with $p>0$. The binding momentum $p$ sets the spatial decay rate of the wave function, which falls off as $e^{-p|u|}$ at large $|u|$. By reflection symmetry it suffices to solve the Schr\"odinger equation for the wave function $\phi$ on the positive half-line,
+\begin{equation}\label{eq:sch}
+ \phi''(u) + \left[\frac{g}{1+u^2} - p^2\right]\phi(u) = 0, \qquad u \in [0,\infty).
+\end{equation}
+For even ($\sigma=0$) and odd ($\sigma=1$) states, let $\phi_\sigma(u,p)$ be the solution with initial data
+\begin{equation}\label{eq:ic}
+ (\phi_\sigma(0,p),\partial_u\phi_\sigma(0,p))=
+ \begin{cases}(1,0),&\sigma=0,\\(0,1),&\sigma=1.\end{cases}
+\end{equation}
+Decay at infinity selects the eigenvalues. We label the corresponding momenta $p_{n,\sigma}$ by the number $n$ of zeros on $(0,\infty)$, excluding the origin in the odd sector.
+
+Fix $g>1/4$ and set $s=\sqrt{g-1/4}$. At zero energy the inverse-square tail admits the two powers $u^{1/2\pm\ii s}$. Their relative phase in the regular solution determines the scale of the spectrum. To compute it, put $\phi_{0,\sigma}(u)=\phi_\sigma(u,0)$. The exact solution is \cite{Ishkhanyan2026ExactEvenodd,Lozier2003NistDigital}
+\begin{equation}\label{eq:hyper}
+ \phi_{0,\sigma}(u)=u^\sigma\,{}_2F_1\!\left(
+ \frac{\sigma-1/2+\ii s}{2},\frac{\sigma-1/2-\ii s}{2};
+ \sigma+\tfrac12;-u^2\right).
+\end{equation}
+For each sign $\tau=\pm1$, let $\alpha_\tau=1/2+\tau\ii s$ and denote the coefficient of $u^{\alpha_\tau}$ by $\Ai_{\sigma,\tau}(s)$. The connection formula gives
+\[
+ \phi_{0,\sigma}(u)=\sum_{\tau=\pm}\Ai_{\sigma,\tau}(s)u^{\alpha_\tau}
+ +O_{g,\sigma}(u^{-3/2}),\qquad u\to\infty,
+\]
+where
+\begin{equation}\label{eq:Asigma}
+ \Ai_{\sigma,\tau}(s) = \frac{\Gamma(\sigma + \tfrac{1}{2})\,\Gamma(\tau\ii s)}
+ {\Gamma\!\left(\frac{\sigma - 1/2 + \tau\ii s}{2}\right)\Gamma\!\left(\frac{\sigma + 3/2 + \tau\ii s}{2}\right)},
+ \qquad \Ai_{\sigma,+}(s) = \overline{\Ai_{\sigma,-}(s)} \neq 0.
+\end{equation}
+Let $\theta_\sigma(s) := \arg\bigl(\Gamma(\ii s)/\Ai_{\sigma,-}(s)\bigr)$ be the continuous phase with $\theta_0(0^+) = 0$ and $\theta_1(0^+) = -\pi$, and define the leading threshold momentum \cite[Eq.~(20)]{Ishkhanyan2026ExactEvenodd}
+\begin{equation}\label{eq:p0}
+ p_0 = p_{n,\sigma}^{(0)} := 2 \exp\!\left(\frac{\theta_\sigma(s) - \pi n}{s}\right).
+\end{equation}
+The phase is only determined modulo $\pi$ by local matching; we take both the absolute node indexing above and the leading spectral asymptotics at fixed $g$ and parity from Ishkhanyan \cite{Ishkhanyan2026ExactEvenodd}, according to which $p=p_{n,\sigma}$ satisfies
+\[
+ \frac{p}{p_0}\longrightarrow1,\qquad
+ \frac{p_{n+1,\sigma}}{p_{n,\sigma}}\longrightarrow e^{-\pi/s}
+ \qquad(n\to\infty).
+\]
+We now determine how fast the first ratio approaches unity.
+
+\section{Corrections to the geometric spectrum}\label{sec:result}
+
+The logarithm of $p/p_0$ measures the displacement of a level on the logarithmic scale where the leading levels are equally spaced. Write $L=\log p$ and $L_0=\log p_0$. The coefficient of the first logarithm is
+\begin{equation}\label{eq:AC}
+ A(g)=\frac{g}{4s^2(1+s^2)}=\frac{g}{4(g-1/4)(g+3/4)}.
+\end{equation}
+We denote the constant coefficient at the same order by $B_\sigma(g)$. Section~\ref{sec:finite} gives its integral representation in \eqref{eq:I_sigma} and \eqref{eq:B}.
+
+\begin{theorem}[Implicit threshold quantization]\label{thm:main}
+For fixed $g>1/4$ and parity $\sigma$, as $n\to\infty$ the exact momentum satisfies
+\begin{equation}\label{eq:T2}
+ \log\frac p{p_0}=A(g)p^2\log p+B_\sigma(g)p^2+\ord_{g,\sigma}\bigl(p^4(1+|\log p|)\bigr).
+\end{equation}
+The implicit phase has no term proportional to $p^4\log^2p$.
+\end{theorem}
+
+\begin{corollary}[Explicit threshold coefficients]\label{cor:explicit}
+Under the assumptions of Theorem~\ref{thm:main}, set $C(g)=2A(g)^2$. Then
+\begin{equation}\label{eq:T3}
+ \log\frac p{p_0}=A(g)p_0^2 L_0+B_\sigma(g)p_0^2+C(g)p_0^4 L_0^2
+ +\ord_{g,\sigma}\bigl(p_0^4(1+|L_0|)\bigr).
+\end{equation}
+Equivalently, after subtracting the two second-order terms, the ratio of the remainder to $p_0^4L_0^2$ tends to $2A(g)^2$.
+\end{corollary}
+
+The three coefficients have different origins. The coupling between the $g/u^4$ correction to the inverse-square tail and the nonzero binding energy fixes $A$ for both parities. The zero-energy solution carries the boundary condition at the origin into $B_\sigma$. The coefficient $C$ follows from $A$ alone when we solve the implicit equation for $p$ in terms of $p_0$.
+
+A bound of order $p^4L^2$ in \eqref{eq:T2} would leave $C$ undetermined. The sharper bound still allows terms proportional to $p_0^4L_0$ and $p_0^4$ in \eqref{eq:T3}.
+
+\section{Origin of the logarithms}\label{sec:local}
+
+The first correction to the inverse-square tail is visible in the large-$u$ expansion
+\[
+ v_g(u)=-\frac{g}{u^2}+\frac{g}{u^4}+O(u^{-6}).
+\]
+In the overlap $1\ll u\ll p^{-1}$, the $g/u^4$ potential correction and the nonzero binding energy are both small compared with $g/u^2$. Relative to the inverse-square term, their sizes scale as $x=u^{-2}$ and $y=p^2u^2$, respectively. The logarithmic correction arises from the interaction of these two perturbations, because their product $xy=p^2$ is independent of position.
+
+For nonnegative integers $j,k$, we call $j+k$ the total degree of $x^j y^k$. At fixed $u$ this monomial is proportional to $p^{2k}$. At $u=p^{-1/2}$, where $x=y=p$, it equals $p^{j+k}$.
+
+Consider one power $u^{\alpha_\tau}$ at a time. Write the local solution as $u^{\alpha_\tau}F$, put $q_\tau=\tau\ii s$, and let $\mathcal D=u\,d/du$ at fixed $p$. Equation~\eqref{eq:sch} becomes
+\begin{equation}\label{eq:local}
+ \mathcal D(\mathcal D+2q_\tau)F=\left(\frac{gx}{1+x}+y\right)F.
+\end{equation}
+Starting from $F=1$, we obtain the degree-one correction $a_\tau x+b_\tau y$, where
+\[
+ a_\tau=\frac{g}{4(1-q_\tau)},\qquad b_\tau=\frac{1}{4(1+q_\tau)}.
+\]
+At total degree two the mixed term on the right is $(g b_\tau+a_\tau)xy$. The operator on the left annihilates $xy$, but applied to $xy\log u$ it gives $2q_\tau xy$. Thus the solution contains
+\begin{equation}\label{eq:res}
+ c_\tau p^2\log u,\qquad c_\tau=\frac{g b_\tau+a_\tau}{2q_\tau}
+ =\frac{g}{4q_\tau(1+s^2)}.
+\end{equation}
+
+The same mechanism generates a squared logarithm at total degree four. Since $\mathcal D(x^j y^k)=2(k-j)x^j y^k$, only $j=k$ can raise the power of the logarithm. At degree three the logarithmic terms are $c_\tau p^2(a_\tau x+b_\tau y)\log u$. Substituting them into the right-hand side of \eqref{eq:local} gives $2q_\tau c_\tau^2 p^4\log u$ at $j=k=2$. The required term is therefore $\tfrac12 c_\tau^2p^4\log^2u$. Together the two resonant terms reproduce the expansion of $\exp(c_\tau p^2\log u)$ through the term quadratic in $\log u$.
+
+\section{From local solutions to quantization}\label{sec:matching}
+
+\subsection{Control of the two boundary conditions}
+The local calculation leaves the amplitudes of the two powers undetermined. To fix them, we propagate the regular solution from the origin and the decaying solution from infinity. In the outer coordinate $z=pu$, let $f(z,p)$ solve
+\begin{equation}\label{eq:outer}
+ f''+\left(\frac{g}{z^2+p^2}-1\right)f=0,\qquad
+ \frac{f(z,p)}{f_0(z)}\to1\quad(z\to\infty),
+ \qquad f_0(z)=\sqrt z\,K_{\ii s}(z),
+\end{equation}
+where $K_{\ii s}$ is the decaying modified Bessel function. We compare $\phi_\sigma(u,p)$ and $p^{-1/2}f(pu,p)$ at $U=p^{-1/2}$, where $x=y=p$ and $z_m=pU=\sqrt p$. Their values and first derivatives must be proportional.
+
+The choice of $U$ balances the errors on the two sides. At fixed $u$ or fixed $z$, the inner and outer perturbative series expand in powers of $p^2$, so keeping four terms retains the iterates through $p^6$. At the moving matching point $U=p^{-1/2}$ ($z_m=\sqrt p$), however, the inner energy perturbation has operator norm $O_g(p^2U^2)=O_g(p)$ and the outer potential difference, bounded by $gp^2/z^4$, has norm $O_g(p^2/z_m^2)=O_g(p)$. These bounds hold in weighted norms controlling both the solution and its scaled derivative, with exponential decay included on the outer side. Because each iterate grows by one factor of $U^2=p^{-1}$ (or $z_m^{-2}=p^{-1}$), each step of the fixed-coordinate $p^2$ expansion adds one net power of $p$ at $U$. Retaining terms through $p^6$ therefore leaves an $O_{g,\sigma}(p^4)$ remainder in the normalized data $u^{-1/2}(\phi,\mathcal D\phi)$ at $U$. Sections~3 and~4 of the Mathematical Supplement give the integral estimates and the expansions of the individual coefficients.
+
+\subsection{Matching the phases}
+For each sign, factor out the leading term $\Ai_{\sigma,\tau}u^{\alpha_\tau}$ in the inner solution and $2^{-1-q_\tau}\Gamma(-q_\tau)z^{\alpha_\tau}$ in the outer solution. Denote the constant parts of the coefficients of $p^2$ by $D^I_{\sigma,\tau}$ and $D^O_\tau$, respectively. They accompany $c_\tau\log u$ and $c_\tau\log z$ and encode the two boundary conditions.
+
+Let $\bm y_I$ and $\bm y_O$ be the normalized data $U^{-1/2}(\phi(U),U\phi'(U))^{\mathsf T}$ for $\phi_\sigma(u,p)$ and $p^{-1/2}f(pu,p)$, respectively. At an eigenvalue the exact matching condition is
+\[
+ \det(\bm y_I,\bm y_O)=0.
+\]
+Let $M$ be the matrix whose columns are the normalized data of the two local branches, ordered from minus to plus. We include all terms through degree three and the squared logarithm at degree four, leaving the boundary-dependent constants in the amplitudes. Thus
+\[
+ M=\begin{pmatrix}
+ U^{-\ii s}&U^{\ii s}\\
+ \alpha_-U^{-\ii s}&\alpha_+U^{\ii s}
+ \end{pmatrix}+O_g(p),\qquad \det M=2\ii s+O_g(p).
+\]
+
+Write $\bm a_J=(a_{J,-},a_{J,+})^{\mathsf T}$ for the amplitude vectors, with $J=I,O$. The outer powers supply $p^{q_\tau}$ after rescaling, and $\log z=\log u+L$ shifts the resonant exponential. Hence
+\begin{align*}
+ a_{I,\tau}&=\Ai_{\sigma,\tau}(1+p^2D^I_{\sigma,\tau}),\\
+ a_{O,\tau}&=2^{-1-q_\tau}\Gamma(-q_\tau)p^{q_\tau}
+ (1+p^2D^O_\tau)\exp(c_\tau p^2L).
+\end{align*}
+Multiplying the logarithmic terms in the common basis and the outer amplitude gives the mixed term $c_\tau^2p^4 L\log u$. The remaining degree-four terms contain at most one logarithm. Section~5 of the Mathematical Supplement proves that
+\[
+ \bm y_J=M\bm a_J+O_{g,\sigma}\bigl(p^4(1+|L|)\bigr),\qquad J=I,O.
+\]
+
+The amplitudes are bounded and $\det M$ stays away from zero at fixed $s>0$. Expanding the determinant and dividing by $\det M$ gives
+\[
+ \det(\bm a_I,\bm a_O)
+ =\frac{\det(\bm y_I,\bm y_O)}{\det M}+O_{g,\sigma}\bigl(p^4(1+|L|)\bigr)
+ =O_{g,\sigma}\bigl(p^4(1+|L|)\bigr).
+\]
+Since the two entries of each vector are conjugates, this determinant is $2\ii\Im(a_{I,-}a_{O,+})$. By \eqref{eq:AC} and \eqref{eq:res}, the resonant coefficient satisfies $c_\tau=-\tau\ii s A(g)$, so $c_+=-\ii s A(g)$ and $p^{\ii s}\exp(c_+p^2 L)=p^{\ii s(1-Ap^2)}$. The product is therefore
+\[
+ a_{I,-}a_{O,+}=\Ai_{\sigma,-}\,2^{-1-\ii s}\Gamma(-\ii s)p^{\ii s(1-Ap^2)}
+ (1+p^2D^I_{\sigma,-})(1+p^2D^O_+).
+\]
+Its modulus tends to a nonzero limit, while the bound $\det(\bm a_I,\bm a_O)=O_{g,\sigma}(p^4(1+|L|))$ controls the sine of its phase. By \eqref{eq:p0} the leading phase at $p_0$ is $-n\pi$ on the chosen branch. Because $p/p_0\to1$ and the exponential enters solely through the exponent $\ii s(1-Ap^2)L$, taking the phase at an eigenvalue gives
+\[
+ s\log(p/p_0)-s A(g)p^2 L+p^2\Im\bigl(D^I_{\sigma,-}+D^O_+\bigr)
+ =O_{g,\sigma}(p^4(1+|L|)),
+\]
+since the quadratic terms from expanding $\log(1+p^2D^I_{\sigma,-})+\log(1+p^2D^O_+)$ are $O_{g,\sigma}(p^4)$ with no $p^4 L^2$ factor. Dividing by $s$ proves \eqref{eq:T2} with
+\begin{equation}\label{eq:Bphase}
+ B_\sigma=-s^{-1}\Im(D^I_{\sigma,-}+D^O_+).
+\end{equation}
+
+Finally put $\delta=\log(p/p_0)$. Substituting $p=p_0 e^\delta$ in \eqref{eq:T2} gives
+\[
+ \delta=p_0^2 e^{2\delta}\bigl[A(L_0+\delta)+B_\sigma\bigr]
+ +O_{g,\sigma}(p_0^4(1+|L_0|)).
+\]
+Here $\delta=O_{g,\sigma}(p_0^2(1+|L_0|))$. One iteration shows that only $2\delta A p_0^2L_0$ produces a squared logarithm at fourth order. Its coefficient is $2A^2$, proving Corollary~\ref{cor:explicit}.
+
+\section{Analytical evaluation of the parity-dependent coefficient}\label{sec:finite}
+
+To evaluate \eqref{eq:Bphase} we need only the first corrections to the inner and outer solutions. Denote the coefficients of $p^2$ at fixed $u$ and fixed $z$ by $\phi_{1,\sigma}$ and $f_1$, respectively. For the Wronskian $W(v,w)=vw'-v'w$, the differential equations and boundary conditions give
+\begin{align*}
+ W(\phi_{0,\sigma},\phi_{1,\sigma})(U)&=\int_0^U\phi_{0,\sigma}(u)^2\,du,\\
+ W(f_0,f_1)(z)&=-g\int_z^\infty t^{-3}K_{\ii s}(t)^2\,dt.
+\end{align*}
+The constants in these expressions determine the phase shift. To extract them we must remove growing and oscillatory terms at the two ends of the overlap.
+
+For the inner integral, let $S_\sigma$ collect the terms of order $u$ and $u^{-1}$ in the square of the zero-energy solution. Using $a_-$ from Section~\ref{sec:local}, we obtain $S_\sigma$ and its primitive $\Pi_\sigma$,
+\begin{align}\label{eq:SPi}
+ S_\sigma(u)&=2|\Ai_{\sigma,-}|^2u+\frac{g|\Ai_{\sigma,-}|^2}{1+s^2}u^{-1}
+ +2\Re\left[\Ai_{\sigma,-}^2(u^{1-2\ii s}+2a_-u^{-1-2\ii s})\right],\nonumber\\
+ \Pi_\sigma(u)&=|\Ai_{\sigma,-}|^2u^2+\frac{g|\Ai_{\sigma,-}|^2}{1+s^2}\log u\nonumber\\
+ &\quad+2\Re\left[\Ai_{\sigma,-}^2\left(\frac{u^{2-2\ii s}}{2-2\ii s}+\frac{2a_-u^{-2\ii s}}{-2\ii s}\right)\right].
+\end{align}
+The difference $\phi_{0,\sigma}^2-S_\sigma$ is $O_{g,\sigma}(u^{-3})$. This gives an absolutely convergent expression for the finite part $\mathcal I_\sigma$,
+\begin{equation}\label{eq:I_sigma}
+\begin{aligned}
+ \mathcal I_\sigma&=\int_0^1\phi_{0,\sigma}^2\,du-\Pi_\sigma(1)
+ +\int_1^\infty(\phi_{0,\sigma}^2-S_\sigma)\,du\\
+ &=\lim_{U\to\infty}\left(\int_0^U\phi_{0,\sigma}^2\,du-\Pi_\sigma(U)\right),
+\end{aligned}
+\end{equation}
+The oscillatory terms $u^{-1\pm2\ii s}$ are essential here because their primitives have no limit at infinity.
+
+For the outer integral, define the Mellin transform $\mathcal M_s$ for complex $\mu$ by
+\[
+ \mathcal M_s(\mu)=\int_0^\infty t^{\mu-1}K_{\ii s}(t)^2\,dt,\qquad \Re\mu>0.
+\]
+The weight $t^{-3}$ corresponds to $\mu=-2$. After analytic continuation, the constant term in the Laurent expansion there gives the finite part of the integral. The factor $\Gamma(\mu/2)$ has a simple pole at $\mu=-2$. Expanding the accompanying factors $\Gamma(\mu/2\pm\ii s)$ to first order introduces their logarithmic derivative $\Psi=\Gamma'/\Gamma$, giving $\Re\Psi(-1+\ii s)$.
+
+Section~6 of the Mathematical Supplement evaluates the finite part and combines both Wronskians. With $J_\sigma=\mathcal I_\sigma/|\Ai_{\sigma,-}|^2$, the result is
+\begin{equation}\label{eq:B}
+ B_\sigma(g)=-\frac{1}{4s^2}\left[J_\sigma+
+ \frac{g}{1+s^2}\left(\log2-\frac12+\Re\Psi(-1+\ii s)\right)
+ -\frac{g}{(1+s^2)^2}\right].
+\end{equation}
+The last term inside the brackets comes from products of the first spatial and energy corrections. Only $J_\sigma$ depends on the boundary condition at the origin. Hence
+\begin{equation}\label{eq:parityshift}
+ B_1(g)-B_0(g)=-\frac{J_1(g)-J_0(g)}{4s^2}.
+\end{equation}
+
+\section{Near-critical behaviour}\label{sec:nearcrit}
+As $g$ approaches $1/4$, the two powers $u^{1/2\pm\ii s}$ coalesce. We first take the threshold limit at fixed coupling and then examine its coefficients as $s\downarrow0$.
+\begin{proposition}[Near-critical limit of $A(g)$ and $B_\sigma(g)$]\label{prop:nearcrit}
+For $\sigma \in \{0,1\}$ and $g = \frac{1}{4} + s^2$ with $s \downarrow 0$:
+\begin{equation}\label{eq:I_limit}
+ \lim_{s\downarrow 0} \frac{\mathcal{I}_\sigma(\frac{1}{4} + s^2)}{|\Ai_{\sigma,-}(s)|^2}
+ = \frac{3}{4}\log 2 - \frac{3}{8} + (-1)^{\sigma+1}\frac{\pi}{8}.
+\end{equation}
+With $\gamma_E$ denoting Euler's constant, we obtain
+\begin{equation}\label{eq:AB_nearcrit}
+\begin{aligned}
+ A\!\left(\frac{1}{4}+s^2\right) &= \frac{1}{16s^2} + \frac{3}{16} + \ord(s^2), \\
+ \lim_{s\downarrow 0} s^2 B_\sigma\!\left(\frac{1}{4}+s^2\right)
+ &= -\frac{1}{4}\left[\log 2 - \frac{1}{2} - \frac{\gamma_E}{4} + (-1)^{\sigma+1}\frac{\pi}{8}\right].
+\end{aligned}
+\end{equation}
+Numerically, the limits of $s^2 B_\sigma$ equal $+0.0859639543$ for $\sigma=0$ and $-0.1103855865$ for $\sigma=1$.
+\end{proposition}
+
+The key point is that $|\Ai_{\sigma,-}|^2$ grows as $s^{-2}$. After division by this factor, the integral on $[0,1]$ in \eqref{eq:I_sigma} vanishes in the limit. On $[1,\infty)$, the normalized subtracted integrand $(\phi_{0,\sigma}^2-S_\sigma)/|\Ai_{\sigma,-}|^2$ tends pointwise to zero and is bounded uniformly by a constant times $u^{-3}$, so dominated convergence implies that its integral vanishes as $s\downarrow0$. Thus only the normalized boundary subtraction $-\Pi_\sigma(1)/|\Ai_{\sigma,-}|^2$ survives. Expanding the gamma functions in \eqref{eq:Asigma} gives \eqref{eq:I_limit}, and $\Re\Psi(-1+\ii s)=1-\gamma_E+O(s^2)$ gives \eqref{eq:AB_nearcrit}. Section~7 of the Mathematical Supplement proves the uniform bound and evaluates the subtraction.
+
+It follows that $s^4 C(1/4+s^2)\to1/128$. These coefficient limits do not establish a uniform spectral expansion as $p$ and $s$ tend to zero together.
+
+\section{Numerical verification}\label{sec:numerics}
+
+We test three predictions. First, the logarithmic and constant shifts should improve the leading momentum in both parity sectors. Second, the squared logarithm should appear only when the expansion uses $p_0$. Third, the scaled coefficients should approach the limits in Proposition~\ref{prop:nearcrit}.
+
+\subsection{Coefficients and reference momenta}
+We computed $B_\sigma$ from \eqref{eq:I_sigma} and \eqref{eq:B}, without fitting any eigenvalues. Table~\ref{tab:coeffs} and Figure~\ref{fig:coeffs} show the coefficients at the eight test couplings. The difference between the two values of $B_\sigma$ is largest at $g=0.5$ and decreases across this grid.
+\begin{table}[!htbp]
+\centering
+\caption{Threshold coefficients for the two parity sectors. We evaluated $B_\sigma$ by quadrature and computed $A$ from \eqref{eq:AC} and set $C=2A^2$.}\label{tab:coeffs}
+\begin{tabular}{ccccc}
+\toprule
+$g$ & $A(g)$ & $2A(g)^2$ & $B_0(g)$ & $B_1(g)$ \\
+\midrule
+0.5 & 0.400000000000 & 0.320000000000 & $-0.10824353747215$ & $-0.60905966997301$ \\
+1.0 & 0.190476190476 & 0.072562358277 & $-0.22608751396772$ & $-0.30453121350718$ \\
+1.5 & 0.133333333333 & 0.035555555556 & $-0.20495922562317$ & $-0.22992317657768$ \\
+2.0 & 0.103896103896 & 0.021588800810 & $-0.18032069046358$ & $-0.19054825489551$ \\
+2.5 & 0.085470085470 & 0.014610271021 & $-0.15984562952279$ & $-0.16466948657781$ \\
+3.0 & 0.072727272727 & 0.010578512397 & $-0.14337637028844$ & $-0.14587270025124$ \\
+4.0 & 0.056140350877 & 0.006303477993 & $-0.11905280634951$ & $-0.11985697897537$ \\
+5.0 & 0.045766590389 & 0.004189161592 & $-0.10210590195722$ & $-0.10241149158741$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{figures/figure2.pdf}
+
+\caption{Analytical threshold coefficients $A(g)$, $C(g) = 2A(g)^2$, and $B_\sigma(g)$ across $g \in [0.5, 5]$ for even ($\sigma=0$) and odd ($\sigma=1$) states.}\label{fig:coeffs}
+\end{figure}
+
+We obtained reference momenta by solving \eqref{eq:sch} without using $A$ or $B_\sigma$. One solver follows the phase inward from a Bessel boundary condition. The other matches two solutions by their Wronskian and uses a Wentzel--Kramers--Brillouin (WKB) boundary condition for the full potential. Both solvers use the same extrapolation integrator. Appendix~\ref{app:numerics} describes the checks with a third integrator and the uncertainty estimates.
+
+The combined data contain 123 distinct levels $(g,\sigma,n)$. We selected the 101 levels with $n\ge1$ and $p_0<0.15$ for the threshold sample. The cutoff $0.15$ defines the numerical sample and has no universal theoretical significance. The full data set includes the other 22 levels.
+
+\subsection{Successive corrections}
+Starting with $S=0$, we add the terms of \eqref{eq:T3} to $S$ one at a time and evaluate the approximate momentum $p^{\mathrm{approx}}=p_0\exp(S)$. Including $B_\sigma$ after the logarithmic term reduces the relative error for all 101 threshold levels. For example, at $g=1$ the even state with $n=2$ has a relative error of $6.44\times10^{-8}$ after the logarithmic correction. Including the constant shift reduces it to $4.13\times10^{-13}$, and the squared logarithm reduces it further to $7.87\times10^{-14}$ (Table~\ref{tab:errors}). Figure~\ref{fig:errors} shows the progression along both parity sequences.
+\begin{table}[!htbp]
+\centering
+\caption{Relative momentum errors $|p - p^{\mathrm{approx}}|/p$ for successive threshold approximations: leading $p_0$, $+A p_0^2 L_0$, $+B_\sigma p_0^2$, and $+2A^2 p_0^4 L_0^2$. We evaluated the errors at 120-digit precision using the reference eigenvalues.}\label{tab:errors}
+\resizebox{\linewidth}{!}{\begin{tabular}{ccccccc}
+\toprule
+$g$ & $\sigma, n$ & $p_0$ & Leading & $+A$ & $+A+B_\sigma$ & $+A+B_\sigma+2A^2$ \\
+\midrule
+0.5 & $0, 5$ & $1.000\times 10^{-14}$ & $1.301\times 10^{-27}$ & $1.083\times 10^{-29}$ & $3.312\times 10^{-54}$ & $1.476\times 10^{-56}$ \\
+0.5 & $1, 5$ & $1.904\times 10^{-16}$ & $5.469\times 10^{-31}$ & $2.207\times 10^{-32}$ & $5.871\times 10^{-61}$ & $3.630\times 10^{-62}$ \\
+1.0 & $0, 2$ & $5.337\times 10^{-4}$ & $4.732\times 10^{-7}$ & $6.439\times 10^{-8}$ & $4.129\times 10^{-13}$ & $7.868\times 10^{-14}$ \\
+1.0 & $0, 7$ & $7.080\times 10^{-12}$ & $2.565\times 10^{-22}$ & $1.133\times 10^{-23}$ & $1.281\times 10^{-43}$ & $7.883\times 10^{-45}$ \\
+1.0 & $1, 7$ & $9.917\times 10^{-13}$ & $5.478\times 10^{-24}$ & $2.995\times 10^{-25}$ & $5.852\times 10^{-47}$ & $4.900\times 10^{-48}$ \\
+2.5 & $0, 8$ & $7.844\times 10^{-8}$ & $9.586\times 10^{-15}$ & $9.834\times 10^{-16}$ & $1.759\times 10^{-28}$ & $2.789\times 10^{-29}$ \\
+5.0 & $0, 8$ & $2.330\times 10^{-5}$ & $3.205\times 10^{-10}$ & $5.544\times 10^{-11}$ & $1.925\times 10^{-19}$ & $5.195\times 10^{-20}$ \\
+5.0 & $1, 8$ & $1.132\times 10^{-5}$ & $7.996\times 10^{-11}$ & $1.313\times 10^{-11}$ & $1.202\times 10^{-20}$ & $3.088\times 10^{-21}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.92\linewidth,height=0.55\textheight,keepaspectratio]{figures/figure3.pdf}
+\caption{Relative momentum errors for four successive approximants at $g=0.5$ and $g=2.5$, with separate panels for the two parities. The approximants retain the indicated terms in the logarithmic expansion. Only levels in the threshold sample ($n\ge1$, $p_0<0.15$) are shown.}\label{fig:errors}
+\end{figure}
+
+\subsection{Testing the squared logarithm}
+To compare the implicit and explicit laws, we subtract the second-order terms evaluated at $p$ and $p_0$, respectively. Denote the resulting residuals by $R_p$ and $R_0$,
+\begin{equation}\label{eq:remainders}
+ R_p := \log\frac{p}{p_0} - A(g)p^2 L - B_\sigma(g)p^2, \qquad
+ R_0 := \log\frac{p}{p_0} - A(g)p_0^2 L_0 - B_\sigma(g)p_0^2.
+\end{equation}
+To test for a squared logarithm, we normalize the residuals by $p^4 L^2$ and $p_0^4 L_0^2$, respectively. We also test the remainder estimate in \eqref{eq:T3} after subtracting the predicted correction. This gives the three ratios
+\begin{equation}\label{eq:diags}
+ Q_p := \frac{R_p}{p^4 L^2}, \qquad Q_0 := \frac{R_0}{p_0^4 L_0^2}, \qquad
+ T_0 := \frac{R_0 - 2A(g)^2 p_0^4 L_0^2}{p_0^4(1 + |L_0|)}.
+\end{equation}
+The limits $Q_p\to0$ and $Q_0\to2A^2$ are complementary checks of the same expansion (Figure~\ref{fig:Qconv}). The squared logarithm is absent from the implicit phase and appears when we solve for $p$ in terms of $p_0$. Theorem~\ref{thm:main} and Corollary~\ref{cor:explicit} also predict that the normalized remainders $R_p/[p^4(1+|L|)]$ and $T_0$ remain bounded as $p\to0$, which is confirmed directly in Figure~\ref{fig:remainder}.
+
+For all 101 states the estimated relative uncertainty in $R_0$ is at most $5\%$, and the absolute uncertainties in both $Q$ values are at most $0.5\%$ of $2A^2$. The relative uncertainty in $T_0$ meets the $5\%$ criterion for 100 states. At $(g,\sigma,n)=(0.5,0,6)$, where $p_0\simeq1.87\times10^{-17}$, it reaches $5.7\%$. We mark this value as unresolved.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.39\textheight,keepaspectratio]{figures/figure4.pdf}
+\caption{Normalized residuals $Q_0/(2A^2)$ (left) and $Q_p/(2A^2)$ (right) versus $1/|\log p_0|$ for all 101 threshold states. Colours identify $g$. Solid lines show even states ($\sigma=0$) and dashed lines show odd states ($\sigma=1$). The predicted limits are $1$ (Corollary~\ref{cor:explicit}) and $0$ (Theorem~\ref{thm:main}), respectively.}\label{fig:Qconv}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.39\textheight,keepaspectratio]{figures/figure5.pdf}
+\caption{Normalized explicit remainder $(R_0-2A^2p_0^4L_0^2)/[p_0^4(1+|L_0|)]$ (left) and normalized implicit remainder $R_p/[p^4(1+|L|)]$ (right) versus $1/|\log p_0|$ for all 101 threshold states. Colours identify $g$; solid lines denote even states ($\sigma=0$) and dashed lines denote odd states ($\sigma=1$). Both normalized remainders remain bounded as $1/|\log p_0|\to0$. The hollow red triangle on the left panel marks the unresolved $T_0$ value at $(g,\sigma,n)=(0.5,0,6)$ with $5.7\%$ relative uncertainty.}\label{fig:remainder}
+\end{figure}
+
+\subsection{Approach to critical coupling}
+A separate quadrature sweep over $10^{-5}\le s\le0.2$ tests the coefficient limits directly (Figure~\ref{fig:nearcrit}). The normalized integral approaches its limit at an apparent rate $O(s^2)$. The proof establishes convergence but does not give this rate.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.38\textheight,keepaspectratio]{figures/figure6.pdf}
+\caption{Near-critical sweep $s \in [10^{-5}, 0.2]$ ($g = 1/4 + s^2$): normalized integral $\mathcal{I}_\sigma/|\Ai_{\sigma,-}|^2$ (left) and $s^2 B_\sigma$ (right) approaching the analytical limits of Proposition~\ref{prop:nearcrit}.}\label{fig:nearcrit}
+\end{figure}
+
+\section{Application to the two-photon Rabi model}\label{sec:rabi}
+The spectral parameter has a direct physical interpretation at collapse. Let $\omega>0$ be the oscillator frequency, $\omega_0$ the spin splitting in frequency units and $\epsilon$ the coupling. With spin-$1/2$ operators $S_j$ and boson operators $a$ and $a^\dagger$ satisfying $[a,a^\dagger]=1$, the Hamiltonian is
+\begin{equation}\label{eq:rabiH}
+ \frac{H_{\rm R}}\hbar=\omega_0 S_z+\omega a^\dagger a
+ +2\epsilon\bigl((a^\dagger)^2+a^2\bigr)S_x,
+\end{equation}
+In the oscillator coordinate $r$, set $a=(r+\partial_r)/\sqrt2$, $a^\dagger=(r-\partial_r)/\sqrt2$. In the $S_x$ basis the kinetic and potential coefficients in units of $\hbar\omega$ are $1/2\mp\epsilon/\omega$ and $1/2\pm\epsilon/\omega$. At $\epsilon_c=\omega/2$, one diagonal operator becomes $r^2-1/2$ and the other $-\partial_r^2-1/2$.
+
+The collapse edge is $E_c=-\hbar\omega/2$. For a spinor $(\psi_1,\psi_2)$ of energy $E_{\rm R}$, define the reduced Rabi energy $\varepsilon_{\rm R}=E_{\rm R}/(\hbar\omega)+1/2$ and $\eta=\omega_0/(2\omega)$. The equations become
+\begin{equation}\label{eq:rabispinor}
+ (r^2-\varepsilon_{\rm R})\psi_1+\eta\psi_2=0,\qquad
+ -\psi_2''+\eta\psi_1=\varepsilon_{\rm R}\psi_2,
+\end{equation}
+
+For a bound state below the edge, set $\varepsilon_{\rm R}=-\kappa^2$ ($\kappa>0$), eliminate $\psi_1=-\eta\psi_2/(r^2+\kappa^2)$, and rescale $u=r/\kappa$:
+\begin{equation}\label{eq:rabimap}
+ -\frac{d^2\psi_2}{du^2}-\frac{\eta^2}{1+u^2}\psi_2
+ =-\kappa^4\psi_2,\qquad g=\eta^2,\quad p=\kappa^2.
+\end{equation}
+This is the Lorentzian reduction of Lo \cite{Lo2020Demystifying}. The reconstructed component $\psi_1$ lies in $L^2$ with the spatial parity of $\psi_2$, since $1/(r^2+\kappa^2)$ is bounded. Boson parity $(-1)^{a^\dagger a}$ commutes with \eqref{eq:rabiH} and survives the spin rotation, so its even and odd sectors correspond directly to $\sigma=0,1$.
+
+The binding gap is $\Delta E=E_c-E_{\rm R}=\hbar\omega p$, with a supercritical tower for $|\omega_0|>\omega$. Corollary~\ref{cor:explicit} gives the near-edge corrections.
+
+\begin{corollary}[Binding gaps at collapse]\label{cor:rabi}
+At fixed $g=(\omega_0/2\omega)^2>1/4$ and fixed parity, let $\Delta E^{(0)}=\hbar\omega p_0$. As $n\to\infty$,
+\begin{equation}\label{eq:rabi_gap}
+ \frac{\Delta E}{\Delta E^{(0)}}
+ =1+A p_0^2 L_0+B_\sigma p_0^2+\frac52 A^2p_0^4L_0^2
+ +O_{g,\sigma}(p_0^4(1+|L_0|)).
+\end{equation}
+For the Lorentzian energy $E=-p^2$ with $E^{(0)}=-p_0^2$, the corresponding ratio is
+\begin{equation}\label{eq:energy_ratio}
+ \frac E{E^{(0)}}=1+2A p_0^2 L_0+2B_\sigma p_0^2
+ +6A^2p_0^4L_0^2+O_{g,\sigma}(p_0^4(1+|L_0|)).
+\end{equation}
+\end{corollary}
+To obtain both formulas, use $\delta=\log(p/p_0)$ and expand $e^{k\delta}$ for $k=1,2$. The term $k\delta$ contributes $2kA^2$ to the coefficient of $p_0^4L_0^2$, and $k^2\delta^2/2$ contributes $k^2A^2/2$. The gap corresponds to $k=1$ and the Lorentzian energy to $k=2$.
+
+\section{Discussion and conclusions}\label{sec:discussion}
+The first deviation from the geometric spectrum separates into a logarithmic shift generated by the interaction of the $g/u^4$ tail correction with the nonzero binding energy, and a constant shift sensitive to parity. The latter can be computed entirely at zero energy. Its inclusion improves the momentum estimates across the full threshold sample.
+
+The distinction between the implicit and explicit laws is observable in the fourth-order residuals. Matching the wave function and its derivative shows why the squared logarithm cancels from the phase equation. Solving that equation fixes the coefficient $2A^2$ without another integral. The same result determines the leading fourth-order correction to the binding gaps at spectral collapse.
+
+The local argument also applies to smooth wells with a tail $-g/u^2+c/u^4+O(u^{-6})$, where $c$ replaces $g$ in the first spatial forcing. The global phase still requires the regular solution for the chosen well. For the Lorentzian well, determining the single logarithm and constant at fourth order and obtaining a uniform expansion near $g=1/4$ remain open.
+
+\data{Table~\ref{tab:coeffs} gives the threshold coefficients at all eight test couplings. Tables~\ref{tab:errors} and~\ref{tab:control} report momentum errors and numerical checks for selected levels. Figures~\ref{fig:Qconv} and~\ref{fig:remainder} show the residuals for all 101 threshold levels. The individual eigenvalues for the full set of 123 levels are not tabulated in this article.}
+
+\appendix
+\section{Numerical protocol and uncertainty propagation}\label{app:numerics}
+
+\subsection{Quadrature and spectral solvers}
+We used $u=e^t$ for the tail in \eqref{eq:I_sigma} and 75-digit tanh--sinh quadrature up to $t=21$. Beyond this cutoff we integrated the terms of order $u^{-3}$ in $\phi_{0,\sigma}^2-S_\sigma$ analytically, including their oscillatory factors. The remaining integrand is $O_g(u^{-5})$ in $u$, hence $O_g(e^{-4t})$ in $t$.
+
+For an explicit error estimate, let $r_k$ denote the coefficient of $u^{-2k}$ after factoring out $u^{\alpha_-}$ in the zero-energy branch, with $r_0=1$ (Section~3 of the Mathematical Supplement). Squaring the two conjugate branches and using \eqref{eq:B} bounds the omitted contribution to $B_\sigma$ by
+\[
+ \frac{(2|r_3|+2|r_1r_2|)e^{-84}}{4s^2}
+ +\frac{e^{-126}}{6s^2}\left(\sum_{k\ge0}|r_k|\right)^2.
+\]
+The first term comes from $u^{-5}$ and the second bounds all powers starting at $u^{-7}$. Using $\sum_k|r_k|\le\sinh(\pi\sqrt g/2)/(\pi\sqrt g/2)$ gives at most $9.95\times10^{-39}$ across the grid. Including variations in cutoff, precision and quadrature rule gives a combined estimated uncertainty below $3.02\times10^{-37}$.
+
+Writing $t_{\max}$ for the cutoff, we cross-checked the quadrature with 82-digit tanh--sinh ($t_{\max}=22$) and 68-digit Gauss--Legendre ($t_{\max}=20$) rules. 
+
+Both solvers use arbitrary-precision arithmetic in \texttt{mpmath}. We denote the outer cutoff in $z=pu$ by $Y$.
+\begin{enumerate}
+ \item \emph{Liouville--Pr\"ufer method.} Setting $u = \sinh t$ and $\phi(\sinh t) = \sqrt{\cosh t}\,v(t)$ transforms \eqref{eq:sch} into $v'' + Q(t,p)v = 0$ with $Q(t,p) = s^2 + \frac{3}{4}\sech^2 t - p^2\cosh^2 t$. The Pr\"ufer angle $\vartheta$ satisfies $\vartheta'=s+(Q-s^2)\sin^2\vartheta/s$. We set its value at $z=Y$ from the logarithmic derivative of the decaying Bessel solution and integrate inward by Bulirsch--Stoer--Gragg extrapolation to impose parity.
+ \item \emph{Logarithmic Wronskian method.} In $\xi = \log(1+u)$ we integrate $\phi_{\xi\xi} - \phi_\xi + e^{2\xi}[g/(1+(e^\xi-1)^2)-p^2]\phi = 0$ from $\xi=0$ and $\xi_b = \log(1+Y/p)$ to a common matching point $\xi_m$. We locate the roots using the normalized Wronskian and the Sturm node count. Beyond the turning point, set $k(u)=\sqrt{p^2-g/(1+u^2)}$. At $u=Y/p$ we use the WKB condition $\phi'/\phi=-k-k'/(2k)+(3k'^2-2kk'')/(8k^3)$, with derivatives taken in $u$.
+\end{enumerate}
+A third check on an eight-level subset uses an adaptive order-36 Taylor integrator in $u$ at $36$ digits, tolerance $10^{-22}$, and $Y=38$.
+
+\subsection{Effect of the outer boundary}
+Write $f(z)=f(z,p)$. Method~1 uses $f_0'(Y)/f_0(Y)=1/(2Y)+K_{\ii s}'(Y)/K_{\ii s}(Y)$. Since $W(f_0,f)'=gp^2 f_0 f/[z^2(z^2+p^2)]$ and the Wronskian vanishes at infinity, the exact offset is
+\[
+ \frac{f'(Y)}{f(Y)} - \frac{f_0'(Y)}{f_0(Y)}
+ = \frac{W(f_0, f)(Y)}{f_0(Y)f(Y)}
+ = -\int_Y^\infty \frac{f_0(t)f(t)}{f_0(Y)f(Y)}\,\frac{g p^2}{t^2(t^2+p^2)}\,dt
+ \sim -\frac{g p^2}{2Y^4},
+\]
+where the last equivalence holds for $Y\to\infty$ at fixed $g,p$ by exponential decay. Only the asymptotic estimate uses $f/f_0\to1$.
+
+Since the potential has minimum $-g$, a bound state satisfies $p^2<g$. The outer equation has a classical turning point at $z_t=\sqrt{g-p^2}$. The forbidden region is $z>z_t$. For small $p$ the analytical matching point $z_m=\sqrt p$ lies on the allowed side. To estimate sensitivity, fix $Z$ well beyond $z_t$ and take $Y>Z$. At $Y$ a small logarithmic derivative error $\delta L_b$ introduces a relative growing component of order $|\delta L_b|$. The decaying and growing modes behave as $e^{-z}$ and $e^z$, so at $Z$ their relative admixture is $O_g(|\delta L_b|e^{-2(Y-Z)})$. The remaining propagation through the turning point uses the full equation. This exponential estimate applies only to the large-$z$ interval.
+
+For scale, $e^{-2Y}$ is $9.85\times10^{-34}$, $3.48\times10^{-57}$ and $1.38\times10^{-87}$ at $Y=38,65,100$, respectively. In the same $z$ coordinate, the absolute difference between the WKB and Bessel logarithmic derivatives was $7.32\times10^{-11}$ at $(g,\sigma,n,Y)=(0.5,0,6,100)$ and $6.26\times10^{-9}$ at $(5,1,8,65)$. The leading Bessel offsets $gp^2/(2Y^4)$ were $8.72\times10^{-43}$ and $1.80\times10^{-17}$, respectively. The difference between boundary prescriptions is distinct from the error in the computed root.
+
+\subsection{Stability and uncertainty}
+In Method~2, $c_m$ is the dimensionless factor that sets the location where the inward and outward solutions are matched. We used $c_m=0.65$ and $1.35$ to test sensitivity to this choice. Table~\ref{tab:control} compares eight levels under changes in matching location, cutoff, precision and tolerance. The baseline tolerance was $10^{-30}$ and the deeper runs used $10^{-36}$ to $10^{-68}$.
+
+For $(g,\sigma,n)=(0.5,0,6)$, increasing the cutoff and precision and tightening the tolerance from $(100,90,10^{-68})$ to $(108,98,10^{-70})$ changed the Method~1 momentum by $1.17\times10^{-68}p$. The two solvers differed by $6.74\times10^{-69}p$. At $(5,1,8)$, the corresponding change from $(65,56,10^{-36})$ to $(73,64,10^{-38})$ shifted the momentum by $5.85\times10^{-36}p$, compared with $5.38\times10^{-36}p$ between solvers. These checks estimate sensitivity without providing certified intervals.
+\begin{table}[!htbp]
+\centering
+\caption{Control calculations varying the outer boundary cutoff $Y$, working precision ($\mathrm{dps}$), integration tolerance ($\mathrm{tol}$), and matching factor $c_m$ across eight representative states. The baseline runs use $Y_1=70$ (M1), $Y_2=74$ (M2), $\mathrm{dps}=50$, $\mathrm{tol}=10^{-30}$; refined M1 and M2 checks use $Y_{\mathrm{test}}=78$, $\mathrm{dps}=58$, $\mathrm{tol}=10^{-33}$; M3 denotes the order-36 Taylor solver at $Y=38$, $\mathrm{dps}=36$, $\mathrm{tol}=10^{-22}$.}\label{tab:control}
+\resizebox{\linewidth}{!}{\begin{tabular}{cccccc}
+\toprule
+$g$ & $\sigma, n$ & $|\Delta p_{\mathrm{M1}}|/p$ & $|\Delta p_{\mathrm{M2}}(c_m=0.65)|/p$ & $|\Delta p_{\mathrm{M2}}(c_m: 0.65\to 1.35)|/p$ & $|\Delta p_{\mathrm{M3}}(Y=38)|/p$ \\
+\midrule
+0.5 & $0, 1$ & $1.403\times 10^{-31}$ & $1.398\times 10^{-31}$ & $1.151\times 10^{-35}$ & $1.209\times 10^{-31}$ \\
+0.5 & $1, 1$ & $1.064\times 10^{-30}$ & $1.063\times 10^{-30}$ & $5.230\times 10^{-38}$ & $1.635\times 10^{-31}$ \\
+1.0 & $0, 2$ & $2.571\times 10^{-30}$ & $2.570\times 10^{-30}$ & $1.002\times 10^{-33}$ & $2.514\times 10^{-30}$ \\
+1.0 & $1, 2$ & $8.130\times 10^{-30}$ & $8.129\times 10^{-30}$ & $3.601\times 10^{-36}$ & $7.960\times 10^{-30}$ \\
+2.5 & $0, 4$ & $4.236\times 10^{-28}$ & $4.236\times 10^{-28}$ & $9.919\times 10^{-34}$ & $4.224\times 10^{-28}$ \\
+2.5 & $1, 4$ & $6.025\times 10^{-29}$ & $6.029\times 10^{-29}$ & $1.010\times 10^{-33}$ & $6.182\times 10^{-29}$ \\
+5.0 & $0, 5$ & $5.022\times 10^{-29}$ & $5.021\times 10^{-29}$ & $9.957\times 10^{-34}$ & $5.106\times 10^{-29}$ \\
+5.0 & $1, 5$ & $2.041\times 10^{-30}$ & $1.688\times 10^{-30}$ & $2.464\times 10^{-36}$ & $9.537\times 10^{-23}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Residual uncertainties combine root-difference and cutoff error $\delta p$, leading-scale precision $\delta p_0$, quadrature and tail uncertainty $\delta B_\sigma$, and algebraic accuracy $\delta A$ linearly through $\delta R_p$, $\delta R_0$, and denominator derivatives. For $0 < p < 1$, $w(p) := p^4(1+|\log p|)$ has derivative $w'(p) = p^3[4(1+|\log p|) - 1]$, so $|(w^{-1})'(p)| = \frac{4(1+|\log p|)-1}{p^5(1+|\log p|)^2}$, bounded by $\frac{4}{p^5(1+|\log p|)}$.
+
+\ack{Numerical arbitrary-precision checks were performed using the Python \texttt{mpmath} library and symbolic verification via \texttt{SymPy} \cite{Meurer2017SympySymbolic,mpmath2023}.}
+
+\bibliographystyle{unsrt}
+\bibliography{bib-refs}
+\end{document}
