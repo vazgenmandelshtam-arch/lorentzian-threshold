@@ -1,0 +1,104 @@
+% V13.2: Complete self-contained weighted C^1 proofs for Theorem T1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\medskip\par}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\ord}{\mathcal{O}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+
+\begin{document}
+
+\section*{V13.2 — Rigorous Proof of Weighted $C^1$ Bounds and Theorem T1}
+
+Throughout, $g > 1/4$ is fixed, $s = \sqrt{g - 1/4} > 0$, $\alpha_\tau = \frac{1}{2} + \tau\ii s$ ($\tau = \pm 1$), $q = \tau\ii s$, and $L = \log p$, $L_0 = \log p_0$. All constants $C_g, C_{g,\sigma}$ may depend on $g,\sigma$ but are uniform in $p \in (0, p_g]$ for a sufficiently small threshold $p_g \in (0, \frac{1}{2}]$.
+
+\begin{lemma}[Compact analyticity and Cauchy remainder on $0\le u\le 2$]\label{lem:compact}
+Let $\phi_\sigma(u,p)$ solve $\phi'' + \big(\frac{g}{1+u^2} - p^2\big)\phi = 0$ on $[0,\infty)$ with $p$-independent initial data $(\phi_0(0),\phi'_0(0))=(1,0)$ or $(\phi_1(0),\phi'_1(0))=(0,1)$. Define $\phi_{m,\sigma}$ ($m=0,1,2,3$) inductively by
+\[
+ \LL_0 \phi_{0,\sigma} = 0, \qquad \LL_0 \phi_{m,\sigma} = \phi_{m-1,\sigma},\quad \phi_{m,\sigma}(0)=\phi'_{m,\sigma}(0)=0 \quad (m \ge 1),
+\]
+where $\LL_0 := \partial_u^2 + \frac{g}{1+u^2}$. Then $\phi_\sigma(u,p)$ is entire in $p^2$ on $[0,2]$, and the remainder $\RR_I(u,p) := \phi_\sigma(u,p) - \sum_{m=0}^3 p^{2m}\phi_{m,\sigma}(u)$ satisfies
+\[
+ \sup_{u\in[0,2]} \big(|\RR_I(u,p)| + |\partial_u \RR_I(u,p)|\big) \le C_{g,\sigma}\, p^8, \qquad p \in (0,1].
+\]
+\end{lemma}
+
+\begin{proof}
+Since $u \mapsto \frac{g}{1+u^2}$ is bounded and smooth on $[0,2]$, let $G_0(u,t)$ be the causal Green's function of $\LL_0$ on $[0,2]$, satisfying $\sup_{0\le t\le u\le 2}(|G_0(u,t)|+|\partial_u G_0(u,t)|) \le K_g < \infty$. Because $\LL_0 \RR_I = p^2 \RR_I + p^8\phi_{3,\sigma}$ with $\RR_I(0,p)=\partial_u\RR_I(0,p)=0$, variation of constants gives
+\[
+ \RR_I(u,p) = \int_0^u G_0(u,t)\big(p^2 \RR_I(t,p) + p^8\phi_{3,\sigma}(t)\big)\,dt, \qquad u \in [0,2].
+\]
+Taking $C^1$ bounds and applying Gr\"onwall's inequality for $p \in (0,1]$ yields $\|\RR_I(\cdot,p)\|_{C^1([0,2])} \le K_g \|\phi_{3,\sigma}\|_{L^\infty([0,2])} e^{2 K_g p^2} p^8 = C_{g,\sigma} p^8$.
+\end{proof}
+
+\begin{lemma}[Frobenius basis and Volterra contraction on $2\le u\le U$]\label{lem:inner}
+For $u \ge 2$ ($x = u^{-2} \le 1/4$), the zero-energy Frobenius basis $F_\tau(u) = u^{\alpha_\tau}\sum_{k=0}^\infty r_{\tau,k} u^{-2k}$ ($r_{\tau,0}=1$) converges absolutely with $|F_\tau(u)| + |u F'_\tau(u)| \le N_g u^{1/2}$ and $W(F_-, F_+) = 2\ii s$. On $[2, U]$ with $U = p^{-1/2}$ and weighted norm
+\[
+ \|h\|_{I,U} := \sup_{2\le u\le U} u^{-1/2}\big(|h(u)| + |u h'(u)|\big),
+\]
+the Volterra operator $(\KK_I h)(u) = \int_2^u \frac{F_+(u)F_-(t)-F_-(u)F_+(t)}{2\ii s} h(t)\,dt$ satisfies
+\[
+ \|p^2 \KK_I\|_{I,U} \le \frac{N_g^2}{2s} p^2(U^2 - 4) \le \frac{N_g^2}{2s} p.
+\]
+Consequently, for $0 < p < p_g \le \min(1, \frac{s}{2N_g^2})$, $\|\RR_I\|_{I,U} \le C_{g,\sigma} p^4$.
+\end{lemma}
+
+\begin{proof}
+Substitution of $F_\tau$ into $\LL_0 F_\tau = 0$ yields $r_{\tau,k} = \frac{g}{4k(k-q)}\sum_{j=1}^k (-1)^{j-1}r_{\tau,k-j}$. Since $|k-q|\ge k$, $R_k := \sum_{j=0}^k |r_{\tau,j}| \le R_{k-1}(1+g/(4k^2))$, so $\sum_{k=0}^\infty |r_{\tau,k}| \le M_g := \frac{\sinh(\pi\sqrt{g}/2)}{\pi\sqrt{g}/2} < \infty$, and differentiating termwise on $x \le 1/4$ bounds $|F_\tau|+|u F'_\tau|\le N_g u^{1/2}$. Because $G_I(u,u)=0$, $\partial_u(\KK_I h)(u) = \int_2^u \partial_u G_I(u,t)h(t)\,dt$. For $2\le t\le u\le U$, $|G_I(u,t)|+|u\partial_u G_I(u,t)| \le \frac{N_g^2}{s}\sqrt{ut}$ and $|h(t)|\le t^{1/2}\|h\|_{I,U}$. Integrating $\int_2^u t\,dt = \frac{u^2-4}{2}$ gives $\|p^2\KK_I h\|_{I,U}\le \frac{N_g^2}{2s}p^2(U^2-4)\|h\|_{I,U}$.
+
+On $[2, U]$, $\phi_{m,\sigma}(u) = h_{m,\sigma}(u) + (\KK_I \phi_{m-1,\sigma})(u)$ ($m=1,2,3$), where $h_{m,\sigma}$ is the unique $\LL_0$-homogeneous solution matching Cauchy data at $u=2$. Since $\|\phi_{0,\sigma}\|_{I,U}\le C_{g,\sigma}$, induction gives $\|\phi_{m,\sigma}\|_{I,U}\le C_{g,\sigma} U^{2m}$. Likewise, $\RR_I = h_{\mathrm{cauchy}} + p^2\KK_I\RR_I + p^8\KK_I\phi_{3,\sigma}$ on $[2,U]$, where Lemma~\ref{lem:compact} implies $\|h_{\mathrm{cauchy}}\|_{I,U}\le C_{g,\sigma}p^8$ (as $\|F_\tau\|_{I,U}\le N_g$). For $p < p_g$, $\|(I-p^2\KK_I)^{-1}\|_{I,U}\le 2$ and $\|p^8\KK_I\phi_{3,\sigma}\|_{I,U} \le C_{g,\sigma} p^8 U^8 = C_{g,\sigma}p^4$, yielding $\|\RR_I\|_{I,U} \le C_{g,\sigma} p^4$.
+\end{proof}
+
+\begin{lemma}[Channel expansions of $\phi_{1,\sigma}, \phi_{2,\sigma}, \phi_{3,\sigma}$ with $C^1$ remainders]\label{lem:inner_exp}
+Write $\phi_{0,\sigma} = \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} F_\tau$. Applying $\KK_I$ iteratively and rewriting convergent integrals $\int_2^u t^{-\beta}(\log t)^\ell\,dt = \int_2^\infty - \int_u^\infty$ ($\beta > 1$) puts all $\int_2^\infty$ constants into homogeneous coefficients $D_{\sigma,\tau}^I$ (at $p^2$), $D_{2,\sigma,\tau}^I$ (at $p^4$), etc., and gives at $U = p^{-1/2}$:
+\[
+ \bm y_I(U,p) := U^{-1/2}\begin{pmatrix}\phi_\sigma(U,p)\\ U\phi'_\sigma(U,p)\end{pmatrix} = M^{(3)}(p)\bm a_I + \bm\varepsilon_I, \qquad \|\bm\varepsilon_I\|_\infty \le C_{g,\sigma}\,p^4(1+|L|)^2,
+\]
+where $\bm a_I = \big(\mathcal{A}_{\sigma,-}(1+p^2 D_{\sigma,-}^I),\,\mathcal{A}_{\sigma,+}(1+p^2 D_{\sigma,+}^I)\big)^T$.
+\end{lemma}
+
+\begin{proof}
+Each integral of $F_{-\tau}(t) t^{\alpha_\tau + 2r}(\log t)^\ell = t^{2r+1}(\log t)^\ell (1 + \ord(t^{-2}))$ either diverges as $u\to\infty$ ($2r+1 \ge -1$, generating polynomial/logarithmic terms of the exact local two-scale recursion) or converges ($2r+1 \le -3$), in which case splitting $\int_2^u = \int_2^\infty - \int_u^\infty$ yields a homogeneous constant multiplied by $F_\tau(u)$ plus a $C^1$-differentiable tail of size $\ord_{C^1}(u^{1/2 + 2r + 2}(1+\log u)^\ell)$ (and the same for $u\partial_u$ since $\partial_u \int_u^\infty = -\text{integrand}(u)$ cancels boundary terms at the $\int_2^u$ split). Collecting orders at $U = p^{-1/2}$: $\phi_{0,\sigma}$ leaves $\ord_{I,U}(U^{-8}) = \ord(p^4)$; $p^2\phi_{1,\sigma}$ leaves $\ord_{I,U}(p^2 U^{-4}(1+|L|)) = \ord(p^4(1+|L|))$; $p^4\phi_{2,\sigma}$ leaves the degree-4 $(2,2)$ term $\ord_{I,U}(p^4(1+|L|)^2)$; $p^6\phi_{3,\sigma}$ leaves $\ord_{I,U}(p^6 U^4(1+|L|)) = \ord(p^4(1+|L|))$. Together with $\|\RR_I\|_{I,U} \le C_{g,\sigma}p^4$, this proves $\|\bm\varepsilon_I\|_\infty \le C_{g,\sigma} p^4(1+|L|)^2$.
+\end{proof}
+
+\begin{lemma}[Outer Volterra operator and Jost expansion on $z_m\le z<\infty$]\label{lem:outer}
+Let $z = pu$, $L_B = \partial_z^2 + \frac{g}{z^2} - 1$, $f_0(z)=\sqrt{z}K_{\ii s}(z)$, $h_0(z)=\sqrt{z}I_{\ii s}(z)$ ($W(f_0,h_0)=1$), $G_O(z,t)=f_0(z)h_0(t)-h_0(z)f_0(t)$, $\Delta_p(z) = \frac{g}{z^2+p^2} - \frac{g}{z^2} = -\frac{gp^2}{z^2(z^2+p^2)}$, and
+\[
+ (T_p v)(z) := -\int_z^\infty G_O(z,t)\Delta_p(t)v(t)\,dt.
+\]
+On $[z_m, \infty)$ with $z_m = \sqrt{p}$ and norm
+\[
+ \|v\|_* := \max\left(\sup_{z\in[z_m,1]} z^{-1/2}\big(|v(z)|+|z v'(z)|\big),\; \sup_{z\in[1,\infty)} e^z\big(|v(z)|+|v'(z)|\big)\right),
+\]
+we have $\|T_p\|_* \le C_g p$. Expanding $-\Delta_p = gp^2 z^{-4} - gp^4 z^{-6} + gp^6 z^{-8} + r_\Delta$ with $|r_\Delta(z)| \le g p^8 z^{-10}$, the unique solution of $f = f_0 + T_p f$ satisfies $f/f_0 \to 1$ as $z\to\infty$, admits the decomposition $f = \sum_{j=0}^3 p^{2j} f_j + \RR_O$ ($f_j/f_0 \to 0$ for $j\ge 1$), and obeys $\|\RR_O\|_* \le C_g p^4$ for $p < p_g$.
+\end{lemma}
+
+\begin{proof}
+Because $G_O(z,z)=0$ and $\partial_z G_O(z,t)|_{t=z} = -W(f_0,h_0) = -1$, differentiating $T_p v$ gives $L_B(T_p v) = -\Delta_p v$. For $1\le z\le t$: $|f_0(z)|+|f'_0(z)|\le C_g e^{-z}$, $|h_0(t)|\le C_g e^t$, $|h_0(z)|+|h'_0(z)|\le C_g e^z$, $|f_0(t)|\le C_g e^{-t}$, so $|G_O(z,t)|+|\partial_z G_O(z,t)|\le C_g e^{t-z}$; integrating against $|\Delta_p(t)|\,|v(t)| \le g p^2 t^{-4} e^{-t}\|v\|_*$ yields $e^z(|T_p v(z)|+|(T_p v)'(z)|) \le \frac{g C_g}{3} p^2 \|v\|_*$. For $z_m \le z \le 1$, splitting $\int_z^\infty = \int_z^1 + \int_1^\infty$: on $t \ge 1$, $|f_0(z)|+|z f'_0(z)|,|h_0(z)|+|z h'_0(z)|\le C_g z^{1/2}$ while $|h_0(t)v(t)|,|f_0(t)v(t)|\le C_g \|v\|_*$, giving $\ord_g(p^2\|v\|_* z^{1/2})$; on $z\le t\le 1$, $|G_O(z,t)|+|z\partial_z G_O(z,t)|\le C_g z^{1/2}t^{1/2}$ and $|v(t)|\le t^{1/2}\|v\|_*$, so $z^{-1/2}\int_z^1 \dots \le C_g p^2\|v\|_*\int_z^1 t^{-3}\,dt \le \frac{C_g}{2}p^2 z_m^{-2}\|v\|_* = \frac{C_g}{2}p\|v\|_*$. Thus $\|T_p\|_* \le C_g p$.
+
+Moreover, $T_p v(z) = o(e^{-z}) = o(f_0(z))$ as $z\to\infty$ since $\int_z^\infty e^{t-z} t^{-4} e^{-t}\,dt = \frac{1}{3}z^{-3}e^{-z}$. The operators $T^{(k)} v(z) := \int_z^\infty G_O(z,t) g t^{-2k-2} v(t)\,dt$ ($k=1,2,3$) similarly satisfy $\|T^{(k)}\|_*\le C_g z_m^{-2k} = C_g p^{-k}$ (since $\int_z^1 t^{-2k-1}\,dt \le \frac{1}{2k} z^{-2k}$), and $T_{\Delta,\mathrm{rem}} v(z) := -\int_z^\infty G_O(z,t) r_\Delta(t) v(t)\,dt$ satisfies $\|T_{\Delta,\mathrm{rem}}\|_* \le C_g p^8 z_m^{-8} = C_g p^4$. Defining $f_1 = T^{(1)} f_0$, $f_2 = T^{(1)}f_1 - T^{(2)}f_0$, $f_3 = T^{(1)}f_2 - T^{(2)}f_1 + T^{(3)}f_0$ gives $\|f_j\|_*\le C_g p^{-j}$ ($j=1,2,3$) and $f_j(z) = \ord_g(z^{-2} e^{-z}) = o(f_0(z))$ as $z\to\infty$. Since $\RR_O$ solves $(I - T_p)\RR_O = T_{\Delta,\mathrm{rem}}(f_0+p^2 f_1+p^4 f_2+p^6 f_3) + p^8\big[T^{(1)}f_3 - T^{(2)}f_2 + T^{(3)}f_1 + p^2(T^{(2)}f_3 - T^{(3)}f_2) + p^4 T^{(3)}f_3\big]$, every right-hand term has $\|\cdot\|_* \le C_g p^4$, and $\|(I-T_p)^{-1}\|_*\le 2$ ($p < p_g$) gives $\|\RR_O\|_* \le C_g p^4$.
+\end{proof}
+
+\begin{lemma}[Small-$z$ outer expansion, matching matrix, and Theorem T1]\label{lem:matching_T1}
+Splitting each $f_j$ integral at $z_0 = 1/2$ extracts the $\int_{1/2}^\infty$ homogeneous constants $D_\tau^O$ (at $p^2$) and evaluates the finite-integral terms via the convergent small-$z$ series of $f_0, h_0$ on $(0,1/2]$. At $U=p^{-1/2}$ ($z_m=\sqrt{p}$), setting $\bm y_O = U^{-1/2}(p^{-1/2}f(pU,p),\, U p^{1/2} f_z(pU,p))^T = z_m^{-1/2}(f(z_m,p),\, z_m f_z(z_m,p))^T$:
+\[
+ \bm y_O = M^{(3)}(p)\bm a_O + \bm\varepsilon_O, \qquad \|\bm\varepsilon_O\|_\infty \le C_g\, p^4(1+|L|)^2,
+\]
+with $\bm a_O = \big(C_- p^{-\ii s}(1+p^2 D_-^O + c_- p^2 L),\, C_+ p^{\ii s}(1+p^2 D_+^O + c_+ p^2 L)\big)^T$. The degree-3 matching matrix $M^{(3)}(p)$ satisfies $\|M^{(3)}(p) - M_0(p)\|_\infty \le C_g p$ ($\det M_0 = 2\ii s$, $\|M_0^{-1}\|_\infty = \frac{1+\sqrt{g}}{2s}$), so $\|(M^{(3)}(p))^{-1}\|_\infty \le \frac{1+\sqrt{g}}{s}$ for $0 < p < p_g$. Transferring $\bm\varepsilon_I, \bm\varepsilon_O$ via $\det(\bm a_I, \bm a_O) = 2\ii \Im Z(p)$ with $Z = a_{I,-}a_{O,+}$ yields Theorem~T1:
+\[
+ R_0 = \log\frac{p}{p_0} - A(g)p_0^2\log p_0 - B_\sigma(g)p_0^2 = \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)^2\big).
+\]
+\end{lemma}
+
+\begin{proof}
+At $z_m=\sqrt{p}$, $U^{-1/2}p^{-1/2}=z_m^{-1/2}$ and $U^{1/2}p^{1/2}f_z(z_m,p) = z_m^{-1/2}(z_m f_z(z_m,p))$, so $\|\RR_O\|_* \le C_g p^4$ enters $\|\bm\varepsilon_O\|_\infty$ directly. By the degree-3 outer factorization under $t \mapsto t+L$, all degree $\le 3$ terms match $M^{(3)}(p)\bm a_O$, leaving degree-4 terms of size $\ord_g(p^4(1+|L|)^2)$. Since $\bm y_I = \bm y_O$ at an eigenvalue $p$, multiplying by $(M^{(3)})^{-1}$ gives $\bm a_I - \bm a_O = \bm\delta_O - \bm\delta_I$ with $\|\bm\delta_I\|_\infty + \|\bm\delta_O\|_\infty \le C_{g,\sigma}p^4(1+|L|)^2$. Bilinearity of $\det$ yields $|\det(\bm a_I,\bm a_O)|\le C_{g,\sigma} p^4(1+|L|)^2$. Since $|Z(p)| = |\mathcal{A}_\sigma(s)||C_-(s)|(1+\ord_g(p^2(1+|L|)))$ is bounded below away from $0$, $|\sin(\arg Z(p))| \le C_{g,\sigma} p^4(1+|L|)^2$. Using Ishkhanyan's leading theorem $p/p_0 \to 1$ to fix the integer branch $k_n = -n$ ($\arg Z_0(p_0) \equiv k_n\pi \pmod{2\pi}$), $|\theta|\le\frac{\pi}{2}|\sin\theta|$ gives $\arg Z(p) - k_n\pi = s\log(p/p_0) + \arg(Z(p)/Z_0(p)) = \ord_{g,\sigma}(p^4(1+|L|)^2)$, which rearranges to $R_p = \ord_{g,\sigma}(p^4(1+|L|)^2)$ and, upon replacing $p = p_0 e^{\ord(p_0^2|L_0|)}$, to T1.
+\end{proof}
+
+\end{document}

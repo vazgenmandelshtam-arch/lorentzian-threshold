@@ -1,0 +1,115 @@
+% V13.3: Proof of Theorem T2, T3, T4 — Exact cancellation of p^4 log^2 p in spectral phase
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\medskip\par}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\ord}{\mathcal{O}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+
+\begin{document}
+
+\section*{V13.3 — Exact Cancellation of $p^4\log^2 p$ (Proof of T2, T3, and T4)}
+
+\begin{lemma}[Integral extraction of the exact $\log^2$ terms at $p^4$]\label{lem:log2_extract}
+For fixed $g > 1/4$ and $\sigma \in \{0,1\}$, let $U = p^{-1/2}$ ($z_m = pU = p^{1/2}$, $t = \log U$, $L = \log p$).
+\begin{enumerate}
+ \item In the inner expansion $\phi_\sigma = \sum_{j=0}^3 p^{2j}\phi_{j,\sigma} + \RR_I$ at $u = U$:
+ \begin{itemize}
+  \item $\phi_{0,\sigma}$ contributes $\ord_{C^1}(U^{-8}) = \ord_{I,U}(p^4)$ beyond degree 3 (no $\log$);
+  \item $p^2\phi_{1,\sigma}$ contributes $(\alpha_{31,\tau}\log U + \beta_{31,\tau} + d_\tau D_{\sigma,\tau}^I)p^2 U^{-4} + \ord_{I,U}(p^5(1+|L|))$ beyond degree 3 (at most $\log^1$);
+  \item $p^4\phi_{2,\sigma}$ has the exact $(2,2)$ resonant diagonal term
+  \[
+   \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} u^{\alpha_\tau}\, p^4 \Big[\tfrac{1}{2}c_\tau^2 \log^2 u + (C_{22,1,\tau}^{\mathrm{loc}} + c_\tau D_{\sigma,\tau}^I)\log u + D_{2,\sigma,\tau}^I\Big] + \ord_{I,U}\!\big(p^4(1+|L|)\big),
+  \]
+  and $\phi_{3,\sigma}$ contributes $\ord_{I,U}(p^6 U^4(1+|L|)) = \ord_{I,U}(p^4(1+|L|))$ (any $\log^2 U$ term in $p^6\phi_{3,\sigma}$ sits at $p^6 U^2\log^2 U = p^5\log^2 p \ll p^4$).
+ \end{itemize}
+ \item In the outer expansion $f = \sum_{j=0}^3 p^{2j} f_j + \RR_O$ at $z = z_m = \sqrt{p}$:
+ \begin{itemize}
+  \item $f_0$ contributes $\ord_*(z_m^8) = \ord_*(p^4)$ beyond degree 3; $p^2 f_1$ contributes $\ord_*(p^4(1+|L|))$;
+  \item $p^4 f_2 = -p^4 \int_z^\infty G_O(z,t)[gt^{-4}f_1(t) - gt^{-6}f_0(t)]\,dt$ has the exact $(2,2)$ resonant term
+  \[
+   \sum_{\tau=\pm} C_\tau p^{\tau\ii s} u^{\alpha_\tau}\, p^4 \Big[\tfrac{1}{2}c_\tau^2 (\log u + L)^2 + \big(C_{22,1,\tau}^{\mathrm{loc}} + c_\tau D_\tau^O\big)(\log u + L) + D_{2,\tau}^O\Big] + \ord_*\!\big(p^4(1+|L|)\big),
+  \]
+  where $p^{-1/2}(pu)^{\alpha_\tau} = p^{\tau\ii s} u^{\alpha_\tau}$; and $p^6 f_3$ contributes $\ord_*(p^4(1+|L|))$ (any $\log^2 z$ sits at $p^6 z_m^2\log^2 z_m = p^5\log^2 p$).
+ \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the inner channel $\KK_I \phi_{1,\sigma}$ at order $u^{\alpha_\tau}$, multiplying $\phi_{1,\sigma}(t)$ by $F_{-\tau}(t) = t^{\alpha_{-\tau}}(1 + a_{-\tau} t^{-2} + \dots)$ picks up $t^{-1}\log t$ solely from $1\cdot \alpha_{21,\tau} t^{-2}\log t$ and $a_{-\tau} t^{-2}\cdot c_\tau \log t$: since $a_{-\tau} = \frac{g}{4(1+q)} = g b_\tau$ and $\alpha_{12,\tau}=b_\tau c_\tau$, the coefficient of $\int_2^u \frac{\log t}{t}\,dt = \frac{1}{2}\log^2 u - \frac{1}{2}\log^2 2$ is
+\[
+ \frac{\alpha_{21,\tau} + a_{-\tau} c_\tau}{2q} = \frac{\alpha_{21,\tau} + g\alpha_{12,\tau}}{2q} \implies \text{coeff of }\log^2 u = \frac{\alpha_{21,\tau} + g\alpha_{12,\tau}}{4q} = \frac{1}{2}c_\tau^2.
+\]
+The off-diagonal integral $\int_2^u t^{-1+2q}\log t\,dt = \frac{u^{2q}\log u}{2q} - \frac{u^{2q}}{4q^2} + \text{const}$ is linear in $\log u$ (no $\log^2 u$). By $\DD(u^{\alpha_\tau}\log^2 u) = u^{\alpha_\tau}(\alpha_\tau\log^2 u + 2\log u)$, derivatives match the same polynomial structure.
+
+In the outer integral $p^4 f_2$, splitting at $z_0 = 1/2$ isolates $\int_{1/2}^\infty$ into homogeneous $z^{\alpha_\tau}$ constants $D_{2,\tau}^O$, while $-\int_{1/2}^z G_O(z,t)[gt^{-4}f_1(t)-gt^{-6}f_0(t)]\,dt$ acts on the small-$z$ Frobenius series $F_\tau^O(z) = z^{\alpha_\tau}(1+b_\tau z^2 + \dots)$. At $t^{-1}\log t$, $1\cdot g\alpha_{12,\tau}$ and $b_{-\tau}\cdot g c_\tau = g b_{-\tau} c_\tau = a_\tau c_\tau = \alpha_{21,\tau}$ combine identically to $\frac{g\alpha_{12,\tau}+\alpha_{21,\tau}}{4q}\log^2 z = \frac{1}{2}c_\tau^2\log^2 z$. Furthermore, $D_\tau^O$ in $f_1$ enters $f_2$ at $z^{\alpha_\tau}$ only through $c_\tau D_\tau^O \log z$ (linear in $\log z$). Setting $\log z = \log u + L$ yields the stated outer form.
+\end{proof}
+
+\begin{lemma}[Degree-4 matching matrix and cancellation in $Z(p)$]\label{lem:degree4_match}
+Define the common degree-4 matching polynomial
+\[
+ P_{\tau,0}^{(4,\mathrm{match})}(x,y,t) := P_{\tau,0}^{(3)}(x,y,t) + \frac{1}{2}c_\tau^2 t^2 x^2 y^2,
+\]
+and replace $M^{(3)}(p)$ by the corresponding matrix $M^{(4,\mathrm{match})}(p)$ at $U = p^{-1/2}$. Because $\DD(\frac{1}{2}c_\tau^2 t^2 x^2 y^2) = c_\tau^2 t x^2 y^2$ has no $t^2$ term and $\frac{1}{2}c_\tau^2 x^2 y^2 t^2 = \ord_g(p^4 L^2)$, we still have $\|(M^{(4,\mathrm{match})})^{-1}\|_\infty \le \frac{1+\sqrt{g}}{s}$. Define the channel amplitudes
+\[
+ a_{I,\tau} := \mathcal{A}_{\sigma,\tau}\big(1 + p^2 D_{\sigma,\tau}^I\big), \qquad
+ a_{O,\tau} := C_\tau p^{\tau\ii s}\big(1 + p^2 D_\tau^O\big)\exp(c_\tau p^2 L).
+\]
+Then $\bm y_I = M^{(4,\mathrm{match})}(p)\bm a_I + \bm\varepsilon_I^{(4)}$ and $\bm y_O = M^{(4,\mathrm{match})}(p)\bm a_O + \bm\varepsilon_O^{(4)}$ satisfy
+\[
+ \|\bm\varepsilon_I^{(4)}\|_\infty + \|\bm\varepsilon_O^{(4)}\|_\infty \le C_{g,\sigma}\, p^4(1 + |L|),
+\]
+with **zero** $p^4 L^2$ remainder. Moreover, in $Z(p) = a_{I,-}a_{O,+}$,
+\[
+ \log\frac{Z(p)}{Z_0(p)} = \log(1 + p^2 D_{\sigma,-}^I) + \log(1 + p^2 D_+^O) + c_+ p^2 L = c_+ p^2 L + (D_{\sigma,-}^I + D_+^O)p^2 + \ord_{g,\sigma}(p^4),
+\]
+so every $p^4 L^2$ and $p^4 L$ contribution inside $\arg(Z(p)/Z_0(p))$ cancels identically.
+\end{lemma}
+
+\begin{proof}
+Since $c_+ + c_- = 0$, $c_+^2 = c_-^2 \in \mathbb{R}$, so $\frac{1}{2}c_\tau^2 t^2 x^2 y^2$ is $\tau$-independent (symmetric in the two channels). Under the outer shift $t \mapsto t+L$:
+\[
+ (1 + p^2 D_\tau^O)\exp(c_\tau p^2 L) P_{\tau,0}^{(4,\mathrm{match})}(x,y,t)
+ = \big(1 + D_\tau^O xy + c_\tau L xy + \tfrac{1}{2}c_\tau^2 L^2 x^2 y^2 + c_\tau D_\tau^O L x^2 y^2 + \ord(p^6 L^3)\big) P_{\tau,0}^{(4,\mathrm{match})},
+\]
+which reproduces $\frac{1}{2}c_\tau^2(t+L)^2 x^2 y^2$, $c_\tau(t+L)xy(1+a_\tau x + b_\tau y + d_\tau x^2 + e_\tau y^2 + \dots)$, and $c_\tau D_\tau^O(t+L) x^2 y^2$ at degree $\le 4$ (\texttt{degree4\_matching\_symbolic.py}). Only the linear-in-$L$ coefficient $C_{22,1,\tau}^{(0)} L x^2 y^2$ and $t$-linear degree-4 terms remain, all bounded by $C_{g,\sigma} p^4(1+|L|)$ (and notice $\DD(C_{22,1,\tau}^{(0)} L x^2 y^2)=0$). Taking logarithms in $Z = a_{I,-}a_{O,+}$ directly removes all quadratic $\frac{1}{2}c_+^2 p^4 L^2$ terms (equivalently, $\frac{1}{2}c_+^2\in\mathbb{R}$ carries zero imaginary part, and in $\log(1+p^2 D_+^O + c_+ p^2 L + \frac{1}{2}c_+^2 p^4 L^2)$ the $\frac{1}{2}c_+^2 - \frac{1}{2}c_+^2$ terms cancel identically while the $\exp$ normalization simultaneously eliminates $c_+ D_+^O p^4 L$).
+\end{proof}
+
+\begin{theorem}[Proof of T2, T3, and T4]\label{thm:T2T3T4}
+Fix $g > 1/4$ and $\sigma \in \{0,1\}$. On the exact eigenvalues $p = p_{n,\sigma}$:
+\begin{enumerate}
+ \item \textbf{(T2)} $R_p = \log(p/p_0) - A(g)p^2\log p - B_\sigma(g)p^2 = \ord_{g,\sigma}\big(p^4(1+|L|)\big)$.
+ \item \textbf{(T3)} Passing to $p_0 = p_{n,\sigma}^{(0)}$ via $\delta = \log(p/p_0)$ gives
+ \[
+  R_0 = 2A(g)^2 p_0^4 \log^2 p_0 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big).
+ \]
+ \item \textbf{(T4)} Consequently, $\lim_{n\to\infty}\frac{R_0}{p_0^4\log^2 p_0} = 2A(g)^2 = \frac{g^2}{8s^4(1+s^2)^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:degree4_match}, multiplying $\bm y_I - \bm y_O = 0$ by $(M^{(4,\mathrm{match})})^{-1}$ and taking $\det(\bm a_I,\bm a_O) = 2\ii |Z(p)|\sin(\arg Z(p))$ gives $|\sin(\arg Z(p))| \le C_{g,\sigma} p^4(1+|L|)$. By $\arg Z(p) - k_n\pi = s\log(p/p_0) + \Im\log(Z(p)/Z_0(p))$ and Lemma~\ref{lem:degree4_match},
+\[
+ s\log\frac{p}{p_0} + \Im\big(c_+ L + D_{\sigma,-}^I + D_+^O\big)p^2 = \ord_{g,\sigma}\!\big(p^4(1+|L|)\big).
+\]
+Using the V9--V12 Wronskian finite-part identities ($K_I = -K_O = \frac{g}{2(1+s^2)^2}$, $(W-\Pi_\sigma)' = \phi_{0,\sigma}^2 - S_\sigma = \ord(u^{-3})$) verified unchanged in \texttt{degree4\_matching\_symbolic.py}, $-\frac{1}{s}\Im(c_+)=A(g)$ and $-\frac{1}{s}\Im(D_{\sigma,-}^I+D_+^O)=B_\sigma(g)$, proving \textbf{T2}.
+
+To deduce \textbf{T3}, set $\delta = \log(p/p_0)$, so $p = p_0 e^\delta$ and $\log p = L_0 + \delta$. From \textbf{T2} and $p/p_0\to 1$, $\delta = A p_0^2 L_0 + B_\sigma p_0^2 + \ord_{g,\sigma}(p_0^4 L_0^2)$. Expanding $A p^2 \log p + B_\sigma p^2 = p_0^2 e^{2\delta}\big(A L_0 + B_\sigma + A\delta\big)$ cleanly to $\ord(\delta^2)$:
+\[
+ A p^2\log p + B_\sigma p^2 = p_0^2(A L_0 + B_\sigma) + p_0^2\big[2(A L_0 + B_\sigma) + A\big]\delta + \ord_{g,\sigma}\!\big(p_0^2(1+|L_0|)\delta^2\big).
+\]
+Since $p_0^2(1+|L_0|)\delta^2 = \ord_{g,\sigma}(p_0^6|L_0|^3)$ and $R_p = \ord_{g,\sigma}(p_0^4(1+|L_0|))$, substituting $\delta = p_0^2(A L_0 + B_\sigma) + \ord_{g,\sigma}(p_0^4 L_0^2)$ yields
+\begin{align*}
+ \log\frac{p}{p_0} &= p_0^2(A L_0 + B_\sigma) + p_0^4\big[2(A L_0 + B_\sigma)^2 + A(A L_0 + B_\sigma)\big] + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big) \\
+ &= A p_0^2 L_0 + B_\sigma p_0^2 + 2 A(g)^2 p_0^4 L_0^2 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big),
+\end{align*}
+which is \textbf{T3} (noting the explicit $p_0^4 L_0$ cross-contribution $(A^2 + 4 A B_\sigma + c_{\mathrm{imp},1})p_0^4 L_0$ verified in \texttt{degree4\_matching\_symbolic.py}, where $c_{\mathrm{imp},1}$ denotes the unextracted $p^4 L$ phase constant from $C_{22,1,\tau}^{(0)}$ and degree-4 tails). Dividing \textbf{T3} by $p_0^4 L_0^2$ and letting $n\to\infty$ ($|L_0|\to\infty$) proves \textbf{T4}.
+\end{proof}
+
+\end{document}
